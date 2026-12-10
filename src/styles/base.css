@@ -1,0 +1,33 @@
+:root {
+  /* Neutros grafito; el azul marino se reserva para acciones y estado activo */
+  --bg: #0d0f13;
+  --panel: #14171d;
+  --panel-2: #1a1e26;
+  --border: #252a34;
+  --text: #e8eaee;
+  --muted: #8a92a3;
+  --navy: #1f3b8a;
+  --navy-hover: #284aa8;
+  --navy-soft: #8ea6e6;
+  --danger: #ef6b6b;
+  --ok: #3ccf91;
+  --radius: 12px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14.5px/1.55 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2 { margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 24px; }
+small { font-size: 12px; }
+a { color: var(--navy-soft); }
+.muted { color: var(--muted); font-weight: 400; font-size: .92em; }
+.center { display: grid; place-items: center; min-height: 100vh; }
+.row { display: flex; gap: 10px; align-items: center; }
+.row.end { justify-content: flex-end; }
+::selection { background: var(--navy); color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
