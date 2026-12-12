@@ -1,61 +1,30 @@
 # Portfolio CMS
 
-Panel de administración para editar los datos de mi portfolio ([hazielgmz.vercel.app](https://hazielgmz.vercel.app)). Con React y Supabase.
+Sistema de gestión de contenido (CMS) desarrollado con **React** para administrar de forma dinámica mi portafolio web. Lo creé con el objetivo de actualizar mi página con mayor facilidad y sin tener que modificar el código fuente, desacoplando el contenido de la interfaz pública y agilizando el mantenimiento del sitio.
 
-## Stack
 
-- React 19 + TypeScript + Vite
-- React Router (rutas protegidas)
-- Supabase: autenticación, base de datos (Postgres) y Storage
+## Arquitectura y funcionamiento
 
-## Cómo funciona
+El proyecto funciona como un panel administrativo independiente que consume y actualiza la misma fuente de datos que mi portafolio web. De esta forma, cualquier cambio realizado desde el CMS se refleja automáticamente en producción sin requerir nuevos builds ni despliegues del frontend público.
 
-1. **Login:** el acceso es con correo y contraseña de **Supabase Auth**. Sin sesión, todas las rutas redirigen a `/login`.
-2. **Secciones:** cada una lee y escribe directamente en Supabase desde el navegador.
+- **Arquitectura basada en componentes:** Interfaz modular reutilizable (modales, formularios controlados, tarjetas y barra lateral de navegación).
+- **Operaciones CRUD completas:** Comunicación asíncrona con el backend/base de datos para crear, leer, actualizar y eliminar registros de proyectos en tiempo real.
+- **Formularios controlados y validación:** Manejo de estado local para edición y creación de entradas, controlando campos de texto, enlaces y listas dinámicas de herramientas/tecnologías.
+- **Gestión de archivos multimedia:** Carga, previsualización instantánea, reemplazo y eliminación de imágenes asociadas a cada proyecto.
 
-   | Sección | Tabla | Notas |
-   | --- | --- | --- |
-   | Sobre mí | `about_me` | Una sola fila; la foto se sube al bucket de Storage |
-   | Proyectos | `projects` | Relación con herramientas (`project_tool`) |
-   | Certificados | `certificates` | Relación con herramientas (`certificate_tool`) |
-   | Herramientas | `tools` | |
-   | Experiencia | `careers` | |
 
-3. **Visibilidad:** proyectos, certificados, herramientas y experiencia tienen un interruptor `visible`. El portfolio público solo debe mostrar lo que esté activo.
-4. **Foto de perfil:** al subirla se guarda en el bucket de Storage y en `about_me.profile_image` queda la URL pública. Al guardar, se borra la foto anterior del bucket.
 
-## Requisitos de Supabase
+## Funcionalidades principales
 
-- Un usuario creado en **Authentication → Users**. Conviene desactivar el registro público.
-- Políticas RLS que permitan leer y escribir a `authenticated` en las tablas anteriores.
-- Un bucket público para la foto de perfil (por defecto `profile photo`), con políticas de `INSERT` y `DELETE` para `authenticated`.
+- **Administración de proyectos:** Alta, edición y baja de proyectos con título, descripción, repositorio y link de preview.
+- **Etiquetado de stack tecnológico:** Selección y asignación dinámica de herramientas por proyecto.
+- **Interfaz en modo oscuro:** UI responsiva enfocada en claridad visual y rapidez de uso.
 
-## Configuración
+## Pantallas
 
-```bash
-pnpm install
-cp .env.example .env   # y rellena los valores
-pnpm dev
-```
 
-Variables de entorno (`.env`, ignorado por git):
+<img width="1920" height="1080" alt="shot 1x" src="https://github.com/user-attachments/assets/12942f2f-ba8b-4538-9e3a-447a4aee94bc" />
 
-| Variable | Descripción |
-| --- | --- |
-| `VITE_SUPABASE_URL` | URL del proyecto de Supabase |
-| `VITE_SUPABASE_ANON_KEY` | Clave `anon` (pública; la seguridad la dan las políticas RLS) |
-| `VITE_PROFILE_BUCKET` | Opcional. Nombre del bucket de la foto (por defecto `profile photo`) |
-
-> Nunca pongas la clave `service_role` en este proyecto.
-
-## Scripts
-
-| Comando | Acción |
-| --- | --- |
-| `pnpm dev` | Servidor de desarrollo |
-| `pnpm build` | Comprobación de tipos y build de producción |
-| `pnpm lint` | ESLint |
-| `pnpm preview` | Previsualiza el build |
 
 ## Estructura
 
@@ -72,9 +41,5 @@ src/
 │  └─ resources/   CRUD genérico (config, servicio, tabla, formulario)
 └─ styles/         base, layout y componentes
 ```
-
-## Añadir o cambiar una sección
-
-Proyectos, certificados, herramientas y experiencia comparten la misma página genérica. Para añadir un campo o una sección nueva, edita [`src/features/resources/config.ts`](src/features/resources/config.ts): define la tabla, los campos y, si aplica, la relación con herramientas. La ruta y el menú se generan solos.
 
 
