@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ResourceForm } from './ResourceForm'
 import { ResourceTable } from './ResourceTable'
 import { deleteRow, listRows, listTools, saveRow, setVisible } from './resourceService'
-import type { Resource, Row, Tool } from './types'
+import { isFileField, type Resource, type Row, type Tool } from './types'
 
 export function ResourcePage({ resource }: { resource: Resource }) {
   const [rows, setRows] = useState<Row[]>([])
@@ -28,7 +28,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
 
   const filtered = useMemo(() => {
     const q = search.toLowerCase()
-    return rows.filter((r) => !q || resource.fields.some((f) => String(r[f.key] ?? '').toLowerCase().includes(q)))
+    return rows.filter((r) => !q || resource.fields.some((f) => !isFileField(f.type) && String(r[f.key] ?? '').toLowerCase().includes(q)))
   }, [rows, search, resource])
 
   const run = async (fn: () => Promise<void>, onOk?: () => void) => {
@@ -50,7 +50,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
       <ResourceTable
         resource={resource} rows={filtered} tools={tools} loading={loading}
         onEdit={(r) => { setError(''); setEditing(r) }}
-        onDelete={(r) => confirm(`¿Eliminar este ${resource.singular}?`) && run(() => deleteRow(resource, r.id))}
+        onDelete={(r) => confirm(`¿Eliminar este ${resource.singular}?`) && run(() => deleteRow(resource, r))}
         onToggle={(r) => run(() => setVisible(resource, r.id, !r.visible))}
       />
 
@@ -59,7 +59,7 @@ export function ResourcePage({ resource }: { resource: Resource }) {
           key={editing.id ?? 'new'}
           resource={resource} row={editing} tools={tools} error={error}
           onCancel={() => setEditing(null)}
-          onSubmit={(values, toolIds) => run(() => saveRow(resource, editing.id, values, toolIds), () => setEditing(null))}
+          onSubmit={(values, toolIds) => run(() => saveRow(resource, editing.id, values, toolIds, editing), () => setEditing(null))}
         />
       )}
     </>

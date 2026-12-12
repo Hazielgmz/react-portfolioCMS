@@ -1,9 +1,13 @@
-export type FieldType = 'text' | 'textarea' | 'url' | 'date'
+export type FieldType = 'text' | 'textarea' | 'url' | 'date' | 'select' | 'image' | 'pdf' | 'svg'
+
+export const isFileField = (type: FieldType) => type === 'image' || type === 'pdf' || type === 'svg'
 
 export interface Field {
   key: string
   label: string
   type: FieldType
+  options?: string[]
+  bucket?: string
   required?: boolean
   list?: boolean // se muestra en la tabla
 }

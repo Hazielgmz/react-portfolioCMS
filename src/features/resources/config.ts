@@ -1,3 +1,4 @@
+import { DIPLOMAS_BUCKET, ICONS_BUCKET, PROJECTS_BUCKET } from '../../lib/storage'
 import type { Resource } from './types'
 
 export const resources: Resource[] = [
@@ -9,7 +10,7 @@ export const resources: Resource[] = [
       { key: 'description', label: 'Descripción', type: 'textarea', required: true },
       { key: 'codeLink', label: 'Link del código', type: 'url' },
       { key: 'PreviewLink', label: 'Link de preview', type: 'url' },
-      { key: 'image', label: 'URL de imagen', type: 'url' },
+      { key: 'image', label: 'Imagen', type: 'image', bucket: PROJECTS_BUCKET },
     ],
   },
   {
@@ -18,17 +19,17 @@ export const resources: Resource[] = [
     fields: [
       { key: 'title', label: 'Título', type: 'text', required: true, list: true },
       { key: 'issuer', label: 'Emisor', type: 'text', required: true, list: true },
-      { key: 'type', label: 'Tipo', type: 'text' },
+      { key: 'type', label: 'Tipo', type: 'select', options: ['Certificación', 'Diploma'] },
       { key: 'date', label: 'Fecha', type: 'date', list: true },
-      { key: 'certificate_url', label: 'URL del certificado', type: 'url' },
+      { key: 'certificate_url', label: 'Certificado (PDF)', type: 'pdf', bucket: DIPLOMAS_BUCKET },
     ],
   },
   {
     table: 'tools', title: 'Herramientas', singular: 'herramienta', orderBy: 'name', ascending: true,
     fields: [
       { key: 'name', label: 'Nombre', type: 'text', required: true, list: true },
-      { key: 'type', label: 'Tipo (frontend, backend, database…)', type: 'text', list: true },
-      { key: 'icon', label: 'URL del icono', type: 'url' },
+      { key: 'type', label: 'Tipo', type: 'select', options: ['Frontend', 'Backend', 'Database', 'Frameworks'], list: true },
+      { key: 'icon', label: 'Icono (SVG)', type: 'svg', bucket: ICONS_BUCKET },
     ],
   },
   {

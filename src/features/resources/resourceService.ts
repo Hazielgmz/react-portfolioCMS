@@ -1,5 +1,6 @@
+import { removeByUrl } from '../../lib/storage'
 import { supabase } from '../../lib/supabase'
-import type { Resource, Row, Tool } from './types'
+import { isFileField, type Resource, type Row, type Tool } from './types'
 
 const fail = (e: { message: string } | null) => { if (e) throw new Error(e.message) }
 
@@ -18,7 +19,7 @@ export async function listTools(): Promise<Tool[]> {
   return (data as Tool[]) ?? []
 }
 
-export async function saveRow(res: Resource, id: number | undefined, values: Row, toolIds: number[]) {
+export async function saveRow(res: Resource, id: number | undefined, values: Row, toolIds: number[], prevRow?: Row) {
   const payload = { ...values, updated_at: new Date().toISOString() }
   let rowId = id
   if (rowId) {
@@ -36,10 +37,22 @@ export async function saveRow(res: Resource, id: number | undefined, values: Row
       fail((await supabase.from(table).insert(toolIds.map((tool_id) => ({ [fk]: rowId, tool_id })))).error)
     }
   }
+  if (prevRow) {
+    for (const f of res.fields) {
+      if (isFileField(f.type) && f.bucket && prevRow[f.key] && prevRow[f.key] !== values[f.key]) {
+        await removeByUrl(f.bucket, prevRow[f.key] as string)
+      }
+    }
+  }
 }
 
-export async function deleteRow(res: Resource, id: number) {
-  fail((await supabase.from(res.table).delete().eq('id', id)).error)
+export async function deleteRow(res: Resource, row: Row) {
+  fail((await supabase.from(res.table).delete().eq('id', row.id)).error)
+  for (const f of res.fields) {
+    if (isFileField(f.type) && f.bucket && row[f.key]) {
+      await removeByUrl(f.bucket, row[f.key] as string)
+    }
+  }
 }
 
 export async function setVisible(res: Resource, id: number, visible: boolean) {

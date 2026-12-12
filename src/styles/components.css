@@ -1,17 +1,23 @@
 .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
 
-input, textarea {
+input, textarea, select {
   width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
   border-radius: 9px; padding: 9px 12px; font: inherit; transition: border-color .15s, box-shadow .15s;
 }
+select {
+  appearance: none; cursor: pointer; padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a92a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
 input::placeholder, textarea::placeholder { color: #5b6272; }
-input:focus, textarea:focus { outline: none; border-color: var(--navy-soft); box-shadow: 0 0 0 3px #1f3b8a55; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--navy-soft); box-shadow: 0 0 0 3px #1f3b8a55; }
 input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--navy); }
 textarea { resize: vertical; }
 label, .label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
 label.check { flex-direction: row; align-items: center; color: var(--text); font-weight: 400; gap: 10px; }
 
 .btn {
+  display: inline-block; text-decoration: none;
   background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 9px;
   padding: 8px 14px; cursor: pointer; font: inherit; font-weight: 500; transition: background .15s, border-color .15s;
 }
@@ -54,7 +60,9 @@ td.empty { text-align: center; color: var(--muted); padding: 40px; }
 
 .upload { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
 .upload img, .upload-empty { width: 96px; height: 100px; border-radius: 14px; object-fit: cover; border: 2px solid var(--border); flex-shrink: 0; }
+.upload img.svg { object-fit: contain; padding: 16px; background: var(--bg); }
 .upload-empty { display: grid; place-items: center; background: var(--bg); color: var(--muted); font-size: 12px; }
+.upload-empty.ready { border-color: #3ccf9166; color: #9ff0c8; background: #12301f55; font-weight: 500; }
 .upload-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .modal { position: fixed; inset: 0; background: #05070bcc; backdrop-filter: blur(3px); display: grid; place-items: center; padding: 20px; overflow-y: auto; z-index: 10; animation: fade .15s; }

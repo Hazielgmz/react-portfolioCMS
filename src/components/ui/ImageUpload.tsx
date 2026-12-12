@@ -20,6 +20,9 @@ export function ImageUpload({ label, value, onUpload, onClear, showThumb = true 
     if (!file) return
     setError('')
     if (!file.type.startsWith('image/')) return setError('El archivo debe ser una imagen.')
+    if (/image\/hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name)) {
+      return setError('Formato HEIC no compatible con todos los navegadores. Usa PNG, JPG, WebP o SVG.')
+    }
     if (file.size > MAX_MB * 1024 * 1024) return setError(`La imagen no debe pasar de ${MAX_MB} MB.`)
     setBusy(true)
     try {
@@ -35,7 +38,7 @@ export function ImageUpload({ label, value, onUpload, onClear, showThumb = true 
     <div>
       <div className="label">{label}</div>
       <div className="upload">
-        {showThumb && (value ? <img src={value} alt="" /> : <div className="upload-empty">Sin foto</div>)}
+        {showThumb && (value ? <img src={value} alt="" /> : <div className="upload-empty">Sin imagen</div>)}
         <div className="upload-actions">
           <button type="button" className="btn" disabled={busy} onClick={() => input.current?.click()}>
             {busy ? 'Subiendo…' : value ? 'Cambiar imagen' : 'Subir imagen'}
