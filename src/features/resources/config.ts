@@ -28,7 +28,7 @@ export const resources: Resource[] = [
     table: 'tools', title: 'Herramientas', singular: 'herramienta', orderBy: 'name', ascending: true,
     fields: [
       { key: 'name', label: 'Nombre', type: 'text', required: true, list: true },
-      { key: 'type', label: 'Tipo', type: 'select', options: ['Frontend', 'Backend', 'Database', 'Frameworks'], list: true },
+      { key: 'type', label: 'Tipo', type: 'select', options: ['Frontend', 'Backend', 'Database', 'Framework'], list: true },
       { key: 'icon', label: 'Icono (SVG)', type: 'svg', bucket: ICONS_BUCKET },
     ],
   },
